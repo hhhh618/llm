@@ -87,6 +87,25 @@ Claude Code 调用示例：
 /llm:agent-workflow 为订单助手设计可恢复的工具工作流，明确外部操作结果未知时的处理和验收方法。
 ```
 
+### Agent 驾驭工程
+
+五个 Skill 可分别调用，包含中英术语、操作步骤和本地练习。[课程出处](docs/agent-harness-engineering-sources.md)
+
+| 主题 | Skill |
+| --- | --- |
+| 操控循环（Steering Loop） | [harness-steering-loop](skills/harness-steering-loop/SKILL.md) |
+| 知识固化（Knowledge Solidification） | [harness-knowledge-solidification](skills/harness-knowledge-solidification/SKILL.md) |
+| 六个最佳实践（Six Best Practices） | [harness-best-practices](skills/harness-best-practices/SKILL.md) |
+| 坏味道与重构（Bad Smells and Refactoring） | [harness-smell-refactoring](skills/harness-smell-refactoring/SKILL.md) |
+| 常用模式（Common Patterns） | [harness-pattern-selection](skills/harness-pattern-selection/SKILL.md) |
+
+离线时可直接阅读这些 Markdown。已有 Codex CLI 的设备也可以复制完整目录，从仓库根目录注册本地市场并安装。Agent 执行任务仍需有可用模型。
+
+```sh
+codex plugin marketplace add .
+codex plugin add llm@llm
+```
+
 ## 更新已安装插件
 
 Codex 先刷新市场，再安装该市场的插件版本：
@@ -107,12 +126,12 @@ claude plugin update llm@llm
 
 ## 版本与发布
 
-插件版本记录在 [Codex 清单](.codex-plugin/plugin.json) 与 [Claude Code 清单](.claude-plugin/plugin.json)，两处保持一致。Skill 自身的内容版本记录在其元数据中，独立于插件版本：本次插件发布为 `0.3.0`，新增 `agent-workflow` 为 `1.0.0`，`test-verification-design` 保持 `2.1.0`。后续最新版本以清单和 [CHANGELOG](CHANGELOG.md) 为准。
+插件版本记录在 [Codex 清单](.codex-plugin/plugin.json) 与 [Claude Code 清单](.claude-plugin/plugin.json)，两处保持一致。`llm` 0.3.1 新增五个驾驭工程 Skill，内容版本均为 1.0.2。后续版本见 [CHANGELOG](CHANGELOG.md)。
 
 长期维护只需继续在此仓库修改共享内容。准备下一次插件发布时，在仓库根目录运行：
 
 ```sh
-python3 tools/release_plugin.py 0.3.1 --note "描述本次变更"
+python3 tools/release_plugin.py 0.3.2 --note "描述本次变更"
 python3 tools/check_plugin.py
 ```
 
