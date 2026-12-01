@@ -14,6 +14,7 @@ knowledge, preferences, workflows, and AI-agent instructions.
 | [personal-twin](skills/personal-twin/SKILL.md) | 按需使用个人知识、偏好和工作流 |
 | [knowledge-maintenance](skills/knowledge-maintenance/SKILL.md) | 整理可复用的非敏感知识 |
 | [agent-workflow](skills/agent-workflow/SKILL.md) | 以验收驱动 Agent 工作流设计、诊断、恢复、按需并行和持续评测 |
+| [cynefin-classifier](skills/cynefin-classifier/SKILL.md) | 中英双语情境诊断，选择流程、专家分析、小实验、稳定措施或补证据 |
 | [buddhist-practice-companion](skills/buddhist-practice-companion/SKILL.md) | 佛法学习伴侣：按用户目标提供可选修学路径与经典依据 |
 | [test-verification-design](skills/test-verification-design/README.md) | 测试与验证设计：领域模型、统一语言、多标准参考与证据追踪 |
 
@@ -99,6 +100,8 @@ Claude Code 调用示例：
 | 坏味道与重构（Bad Smells and Refactoring） | [harness-smell-refactoring](skills/harness-smell-refactoring/SKILL.md) |
 | 常用模式（Common Patterns） | [harness-pattern-selection](skills/harness-pattern-selection/SKILL.md) |
 
+任务还没选定做法时，先用 [Cynefin 情境诊断](skills/cynefin-classifier/SKILL.md) 判断当前情境，再用 `harness-pattern-selection` 选工作方式。支持中英输入、双语域名和本地案例。[Cynefin 框架出处](docs/cynefin-classifier-sources.md)
+
 离线时可直接阅读这些 Markdown。已有 Codex CLI 的设备也可以复制完整目录，从仓库根目录注册本地市场并安装。Agent 执行任务仍需有可用模型。
 
 ```sh
@@ -126,12 +129,12 @@ claude plugin update llm@llm
 
 ## 版本与发布
 
-插件版本记录在 [Codex 清单](.codex-plugin/plugin.json) 与 [Claude Code 清单](.claude-plugin/plugin.json)，两处保持一致。`llm` 0.3.1 新增五个驾驭工程 Skill，内容版本均为 1.0.2。后续版本见 [CHANGELOG](CHANGELOG.md)。
+插件版本记录在 [Codex 清单](.codex-plugin/plugin.json) 与 [Claude Code 清单](.claude-plugin/plugin.json)，两处保持一致。`llm` 0.3.2 新增 Cynefin 情境诊断 Skill 1.0.0。后续版本见 [CHANGELOG](CHANGELOG.md)。
 
 长期维护只需继续在此仓库修改共享内容。准备下一次插件发布时，在仓库根目录运行：
 
 ```sh
-python3 tools/release_plugin.py 0.3.2 --note "描述本次变更"
+python3 tools/release_plugin.py 0.3.3 --note "描述本次变更"
 python3 tools/check_plugin.py
 ```
 
